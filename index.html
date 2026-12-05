@@ -41,33 +41,15 @@ window.addEventListener("load", function() {
   }, 3500);
 });
 </script>
-
-<!-- Publytics Analytics (50% Session Sampling) -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HG123BCKRZ"></script>
 <script>
-  var trackPublytics = sessionStorage.getItem('pub_track_50');
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
 
-  if (trackPublytics === null) {
-    // 50% users ke liye true aur 50% ke liye false set karega
-    trackPublytics = Math.random() < 0.50 ? 'true' : 'false';
-    sessionStorage.setItem('pub_track_50', trackPublytics);
-  }
-
-  if (trackPublytics === 'true') {
-    var pubScript = document.createElement('script');
-    pubScript.defer = true;
-    pubScript.setAttribute('data-domain', 'reels.info/uGzafr');
-    pubScript.src = 'https://api.publytics.net/js/script.manual.min.js';
-    document.head.appendChild(pubScript);
-
-    window.publytics = window.publytics || function() { 
-      (window.publytics.q = window.publytics.q || []).push(arguments); 
-    };
-    publytics('pageview');
-  }
+  gtag('config', 'G-HG123BCKRZ');
 </script>
-
-
-
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
 body{background:#000;color:#fff;overflow:hidden}
